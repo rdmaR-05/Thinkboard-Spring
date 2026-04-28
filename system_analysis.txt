@@ -1,0 +1,69 @@
+ThinkBoard - System Analysis, Workflow, and Technology Stack
+
+==================================================
+1. SYSTEM OVERVIEW
+==================================================
+ThinkBoard is an enterprise-grade collaborative note-taking application. The system has recently been migrated to a robust, production-ready architecture designed for scalability, real-time collaboration, and maintainability. It features a modern React frontend and a highly modular Spring Boot backend.
+
+==================================================
+2. TECHNOLOGY STACK
+==================================================
+FRONTEND:
+---------
+- Core Framework: React 19
+- Build Tool: Vite
+- Routing: React Router v7
+- Styling: Tailwind CSS
+- UI Components: DaisyUI
+- Icons: Lucide React
+- Notifications: React Hot Toast
+- Linting/Formatting: ESLint
+
+BACKEND (Spring Boot):
+----------------------
+- Core Language/Framework: Java 21, Spring Boot (Spring Web, Spring Security)
+- Database: PostgreSQL
+- Database Migrations: Flyway
+- ORM/Data Access: Spring Data JPA
+- Authentication & Security: JWT (JSON Web Tokens) via jjwt library, Spring Security
+- Real-time Communication: Spring WebSockets
+- Message Broker: RabbitMQ (Spring AMQP) for asynchronous processing
+- Caching/Session Management: Redis (Spring Data Redis)
+- API Documentation: Springdoc OpenAPI (Swagger UI)
+- Utilities: Lombok
+
+==================================================
+3. SYSTEM ARCHITECTURE & WORKFLOW
+==================================================
+
+A. Client Interaction & UI
+- Users interact with the React-based frontend. Vite serves the application for fast local development and optimal production builds.
+- Routing is handled on the client-side via React Router.
+- Tailwind CSS and DaisyUI provide a responsive, accessible, and themeable user interface.
+
+B. Authentication Flow
+- Users register and log in through Spring Security endpoints.
+- Upon successful authentication, the backend issues a JWT.
+- The frontend stores this JWT and sends it in the Authorization header for subsequent secured REST API requests.
+
+C. REST API & Data Management
+- The Spring Boot backend exposes standardized REST APIs for CRUD operations on boards, notes, and user profiles.
+- Spring Data JPA maps Java entities to the PostgreSQL database.
+- Flyway ensures the database schema is versioned and reliably migrated across environments.
+
+D. Real-Time Collaboration
+- Users working on the same "Board" open a WebSocket connection.
+- Spring WebSockets manage the active connections.
+- When a user updates a note or board, the changes are broadcast in real-time to all other connected clients, ensuring everyone sees the latest state instantly.
+
+E. Caching & Asynchronous Processing
+- Redis is utilized to cache frequently accessed data (like user sessions or popular boards) to reduce database load and improve response times.
+- RabbitMQ handles asynchronous background tasks (such as sending emails, processing large exports, or handling heavy data ingestion) without blocking the main request threads.
+
+==================================================
+4. DEPLOYMENT & MAINTENANCE
+==================================================
+- The application separates the frontend and backend concerns.
+- The frontend can be built into static assets (HTML/CSS/JS) and hosted on a CDN or static web host.
+- The backend compiles into an executable JAR, which can be containerized using Docker and orchestrated via Kubernetes or run on a standard Java application server.
+- The previous Node.js/MongoDB backend has been successfully decommissioned and removed from the project structure to favor the enterprise Spring Boot architecture.
